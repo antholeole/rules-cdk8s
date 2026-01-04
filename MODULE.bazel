@@ -1,7 +1,7 @@
 "Bazel dependencies"
 
 module(
-    name = "com_myorg_rules_mylang",
+    name = "rules_cdk8s",
 
     # NOTE:
     # version = "",
@@ -41,8 +41,8 @@ bazel_dep(name = "buildifier_prebuilt", version = "8.2.1", dev_dependency = True
 
 bazel_dep(name = "bazelrc-preset.bzl", version = "1.6.0")
 
-mylang = use_extension("//mylang:extensions.bzl", "mylang")
-mylang.toolchain(mylang_version = "1.14.2")
-use_repo(mylang, "mylang_toolchains")
+cdk8s = use_extension("//cdk8s:extensions.bzl", "cdk8s")
+cdk8s.toolchain(cdk8s_version = "1.14.2")
+use_repo(cdk8s, "cdk8s_toolchains")
 
-register_toolchains("@mylang_toolchains//:all")
+register_toolchains("@cdk8s_toolchains//:all")
