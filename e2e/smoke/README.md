@@ -1,5 +1,7 @@
-# smoke test
+# rules_cdk8s smoke
 
-This e2e exercises the repo from an end-users perspective.
-It catches mistakes in our install instructions, or usages that fail when called from an "external" repository to rules_cdk8s.
-It is also used by the presubmit check for the Bazel Central Registry.
+this example project can be used for reference and is also used in presubmits.
+
+some notes:
+- `package.json` is not required to use `rules_cdk8s`; instead, it is helpful for your IDE.
+- external dependencies are allowed; use [rules_js](https://github.com/aspect-build/rules_js) dependency format. cdk8s from npm is auto-included.

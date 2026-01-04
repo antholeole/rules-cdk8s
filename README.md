@@ -1,18 +1,41 @@
-# Bazel rules for cdk8s
+# [WIP] Bazel rules for cdk8s
 
-## Installation
+> WARNING: this is unstable. Pushes will be straight to main until 1.0.0.
 
-From the release you wish to use:
-<https://github.com/antholeole/rules_cdk8s/releases>
-copy the WORKSPACE snippet into your `WORKSPACE` file.
+`rules_cdk8s` generates yamls from cdk8s code.
 
-To use a commit rather than a release, you can point at any SHA of the repo.
+```bazel
+cdk8s_charts(
+    name = "main",
+   
+   # optionally can depend on npm packages...
+   deps = [
+        "@is-odd__3.0.1//:package", 
+    ],
 
-For example to use commit `abc123`:
+   
+   # cdk8s code
+   srcs = [
+        "local-lib.ts", 
+        "main.ts",
+    ],
 
-1. Replace `url = "https://github.com/antholeole/rules_cdk8s/releases/download/v0.1.0/rules_cdk8s-v0.1.0.tar.gz"` with a GitHub-provided source archive like `url = "https://github.com/antholeole/rules_cdk8s/archive/abc123.tar.gz"`
-1. Replace `strip_prefix = "rules_cdk8s-0.1.0"` with `strip_prefix = "rules_cdk8s-abc123"`
-1. Update the `sha256`. The easiest way to do this is to comment out the line, then Bazel will
-   print a message with the correct value. Note that GitHub source archives don't have a strong
-   guarantee on the sha256 stability, see
-   <https://github.blog/2023-02-21-update-on-the-future-stability-of-source-code-archives-and-hashes/>
+   # generates these kubernetes manifests!
+    outs = [
+        "a.yaml",
+        "b.yaml",
+    ],
+)
+```
+
+A full, working example can be found in the `e2e/smoke` folder.
+
+## Intended use / structure
+
+A large repository that generates a large number of manifests should split into many smaller `cdk8s_charts`, and then joined together. The package structure should look something like this:
+
+```mermaid
+graph TD
+    A[Package A] --> Lib[Package lib]
+    B[Package B] --> Lib[Package lib]
+```

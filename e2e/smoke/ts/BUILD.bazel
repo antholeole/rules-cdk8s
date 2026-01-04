@@ -1,0 +1,18 @@
+load("@aspect_rules_js//js:defs.bzl", "js_library")
+load("@bazel_skylib//rules:build_test.bzl", "build_test")
+load("@rules_cdk8s//cdk8s:defs.bzl", "cdk8s_charts")
+
+cdk8s_charts(
+    name = "main",
+    deps = [
+        "@is-odd__3.0.1//:package",
+    ],
+    srcs = [
+        "local-lib.ts",
+        "main.ts",
+    ],
+    outs = [
+        "a.yaml",
+        "b.yaml",
+    ],
+)
